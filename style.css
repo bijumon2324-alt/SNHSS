@@ -2302,3 +2302,145 @@ footer {
     }
 
 }
+
+/* =========================================================
+   GALLERY FIX - ADD TO THE VERY BOTTOM OF style.css
+   ========================================================= */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-rows: 230px 230px;
+    gap: 14px;
+    margin-top: 55px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #8c1620, #3d060b);
+    min-height: 0;
+}
+
+/* IMPORTANT: your HTML uses gallery-large */
+.gallery-item.gallery-large {
+    grid-row: span 2;
+}
+
+/* Fix huge text */
+.gallery-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    padding: 25px;
+
+    font-size: initial;
+
+    color: #ffffff;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.13),
+            transparent 60%
+        );
+
+    transition: transform .6s ease;
+}
+
+.gallery-item:hover .gallery-placeholder {
+    transform: scale(1.04);
+}
+
+/* Gallery icon */
+.gallery-placeholder > span {
+    display: block;
+    font-size: 45px;
+    line-height: 1;
+    margin-bottom: 15px;
+}
+
+/* Gallery title */
+.gallery-placeholder h3 {
+    margin: 0;
+    color: #ffffff;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+/* Gallery description */
+.gallery-placeholder p {
+    margin: 8px 0 0;
+
+    color: rgba(255,255,255,.7);
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   MOBILE GALLERY
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 190px 190px 190px;
+        gap: 10px;
+        margin-top: 35px;
+    }
+
+    .gallery-item.gallery-large {
+        grid-column: span 2;
+        grid-row: auto;
+    }
+
+    .gallery-placeholder {
+        padding: 15px;
+    }
+
+    .gallery-placeholder > span {
+        font-size: 36px;
+        margin-bottom: 10px;
+    }
+
+    .gallery-placeholder h3 {
+        font-size: 18px;
+    }
+
+    .gallery-placeholder p {
+        font-size: 9px;
+    }
+}
+
+/* Small phones */
+@media (max-width: 400px) {
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(5, 190px);
+    }
+
+    .gallery-item.gallery-large {
+        grid-column: auto;
+    }
+
+    .gallery-placeholder h3 {
+        font-size: 20px;
+    }
+}
