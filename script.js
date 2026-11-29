@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
     const loader = document.getElementById("loader");
-    const navbar = document.getElementById("navbar");
+    const navbar = document.querySelector(".navbar");
     const menuBtn = document.getElementById("menuBtn");
     const mobileMenu = document.getElementById("mobileMenu");
     const closeMenu = document.getElementById("closeMenu");
